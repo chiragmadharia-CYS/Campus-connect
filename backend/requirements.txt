@@ -1,0 +1,5 @@
+Flask
+gunicorn
+postgrest
+python-dotenv
+supabase
