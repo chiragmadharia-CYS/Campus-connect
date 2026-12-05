@@ -1,0 +1,433 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuadPulse — Organizer Event Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#006A61',
+        'on-success': '#FFFFFF',
+        'warning': '#A73400',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#003732',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F7FAFD',
+        'light-on-background': '#181C1E',
+        'light-surface': '#F7FAFD',
+        'light-surface-dim': '#D7DADD',
+        'light-surface-bright': '#F7FAFD',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F4F7',
+        'light-surface-container': '#EBEEF1',
+        'light-surface-container-high': '#E5E8EB',
+        'light-surface-container-highest': '#E0E3E6',
+        'light-on-surface': '#181C1E',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#747686',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EEF1F4',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFFFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101416',
+        'dark-on-background': '#E0E3E6',
+        'dark-surface': '#101416',
+        'dark-surface-dim': '#101416',
+        'dark-surface-bright': '#363A3C',
+        'dark-surface-container-lowest': '#0B0F11',
+        'dark-surface-container-low': '#181C1E',
+        'dark-surface-container': '#1C2023',
+        'dark-surface-container-high': '#262B2D',
+        'dark-surface-container-highest': '#313538',
+        'dark-on-surface': '#E0E3E6',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E0E3E6',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared Persistent Navbar with Corner Role & DB User ID Dropdowns -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Left Corner: Brand + Role Switcher Dropdown -->
+      <div class="flex items-center gap-4">
+        <a href="OrganizerEventStudio.html" class="flex items-center gap-2.5 text-light-on-surface">
+          <span class="w-8 h-8 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">bolt</span>
+          </span>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">QuadPulse</span>
+        </a>
+
+        <!-- COMPONENT: select-native -->
+        <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="inline-flex items-center gap-2 bg-light-surface-container-low border border-light-outline-variant rounded-full px-3.5 py-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Role</span>
+          <select id="role-switcher" aria-label="Switch Role" onchange="switchRole(this.value)" class="bg-transparent border-0 p-0 pr-6 font-label text-label-lg text-light-primary focus:ring-0 cursor-pointer">
+            <option value="student" data-design-text-token="body-md">Student</option>
+            <option value="organizer" selected data-design-text-token="body-md">Organizer</option>
+            <option value="admin" data-design-text-token="body-md">Admin</option>
+          </select>
+        </label>
+      </div>
+
+      <!-- Center: Role Scope Pill -->
+      <div class="hidden md:flex items-center gap-2 text-light-on-surface-variant">
+        <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Database connected" class="inline-block w-2 h-2 rounded-full bg-light-secondary"></span>
+        <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Organizer Mode · Create, Manage &amp; Register</span>
+      </div>
+
+      <!-- Right Corner: Database User ID Dropdown -->
+      <div class="flex items-center gap-3">
+        <!-- COMPONENT: select-native-db-id -->
+        <label data-component-id="select-native-db-id" data-component-type="select" data-component-variant="native" class="inline-flex items-center gap-2 bg-light-surface-container-low border border-light-outline-variant rounded-full px-3.5 py-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">DB User ID</span>
+          <select id="db-user-selector" aria-label="Select Database User ID" onchange="handleOrganizerChange(this.value)" class="bg-transparent border-0 p-0 pr-6 font-mono text-mono-sm text-light-primary focus:ring-0 cursor-pointer">
+            <option value="usr_2c6f9e31" data-design-text-token="mono-sm">usr_2c6f9e31 · priya.nair@uni.edu</option>
+            <option value="usr_6a1d8c55" data-design-text-token="mono-sm">usr_6a1d8c55 · marcus.lee@uni.edu</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <div id="api-toast" hidden class="fixed bottom-6 right-6 z-40 max-w-md bg-light-inverse-surface text-light-inverse-on-surface px-5 py-3.5 rounded-full border border-light-outline-variant flex items-center gap-3">
+    <span id="api-toast-icon" class="material-symbols-outlined text-light-inverse-primary" aria-hidden="true">check_circle</span>
+    <span id="api-toast-msg" data-design-text-token="body-md" class="font-body text-body-md">Event published</span>
+  </div>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 pb-24 flex flex-col gap-12">
+
+    <!-- Top Studio Header + Create Event Form -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Create New Event Card (5 cols) -->
+      <div class="lg:col-span-5 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-8 flex flex-col gap-6">
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">organizer_id: <span id="active-org-id">usr_2c6f9e31</span></span>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Create Event</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Launch a new campus event into the live database.</p>
+        </div>
+
+        <form onsubmit="createEvent(event)" class="flex flex-col gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Event Title</span>
+            <input id="new-event-title" type="text" required placeholder="e.g., Robotics Demo Day" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+          </label>
+
+          <div class="grid grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Capacity</span>
+              <input id="new-event-capacity" type="number" min="10" max="1000" value="80" required class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-mono text-mono-sm text-light-on-surface focus:border-light-primary focus:ring-0">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Status</span>
+              <select id="new-event-status" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant font-body text-body-md text-light-on-surface focus:border-light-primary focus:ring-0">
+                <option value="OPEN">OPEN</option>
+                <option value="DRAFT">DRAFT</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="submit" class="mt-2 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Publish Event</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Owned Events + Attendee Roster (7 cols) -->
+      <div class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-8 flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Owned Events &amp; Attendees</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Inspect rosters via <span class="font-mono text-mono-sm text-light-primary">GET /api/events/{id}/registrations</span></p>
+          </div>
+          <span id="roster-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-mono text-mono-sm tabular-nums">
+            <span data-design-text-token="mono-sm">132 / 150</span>
+          </span>
+        </div>
+
+        <!-- Owned Event Selector Cards -->
+        <div id="owned-events-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div role="button" tabindex="0" onclick="selectOwnedEvent(&#39;evt_9a4f2c10&#39;, &#39;AI &amp; Robotics Hackathon 2026&#39;, &#39;132 / 150&#39;, this)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="owned-card bg-light-surface-container-lowest border border-light-primary rounded-md p-4 flex items-center justify-between gap-3 cursor-pointer">
+            <div class="flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">AI &amp; Robotics Hackathon 2026</h3>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">evt_9a4f2c10 · 132 / 150</p>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">chevron_right</span>
+          </div>
+
+          <div role="button" tabindex="0" onclick="selectOwnedEvent(&#39;evt_7c2a8f91&#39;, &#39;Product Design Sprint&#39;, &#39;40 / 40&#39;, this)" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="owned-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center justify-between gap-3 cursor-pointer hover:border-light-primary">
+            <div class="flex flex-col gap-0.5">
+              <h3 data-design-text-token="title-md" class="font-body text-title-md text-light-on-surface">Product Design Sprint</h3>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">evt_7c2a8f91 · 40 / 40</p>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </div>
+        </div>
+
+        <!-- Attendee Roster Table -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <tr>
+                <th scope="col" class="px-5 py-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">User ID</span></th>
+                <th scope="col" class="px-5 py-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Email</span></th>
+                <th scope="col" class="px-5 py-3 text-light-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Registered At</span></th>
+              </tr>
+            </thead>
+            <tbody id="attendee-roster-body" class="divide-y divide-light-outline-variant">
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-5 py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">usr_8f3a1c2d</span></td>
+                <td class="px-5 py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">maya.patel@uni.edu</span></td>
+                <td class="px-5 py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Dec 04, 14:22</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-5 py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">usr_4b9e7a10</span></td>
+                <td class="px-5 py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">liam.chen@uni.edu</span></td>
+                <td class="px-5 py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Dec 04, 12:08</span></td>
+              </tr>
+              <tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <td class="px-5 py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">usr_7d2c4f09</span></td>
+                <td class="px-5 py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">sofia.garcia@uni.edu</span></td>
+                <td class="px-5 py-3.5"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">Dec 03, 18:45</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Register for Other Campus Events (Organizer Dual Capability) -->
+    <section class="flex flex-col gap-6">
+      <div class="flex flex-col gap-1">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Register for Campus Events</h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">As an organizer, you can also attend and register for other campus events via <span class="font-mono text-mono-sm text-light-primary">POST /api/registrations</span>.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+          <div class="grid grid-cols-1 sm:grid-cols-5 h-full">
+            <div class="sm:col-span-2 bg-light-surface-container-low min-h-[160px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCnxxaEtk5DBa5EUJrBRGiXmSuNM4-qAq3XLA00nrXyWcndES5d6XEWlsRAkpTg65T4ANEDCx6j7U5vTXJzBI2SzhMY68z6xNU9pD9yO48gP0k9pZhe6ilQKUiUs0bDWOxsvnUUnAPM84hYWHEXCZ6r3d8xn_VFF0fwtP-7V4Le8IvSevffBBFtgxKjJd75YF5EytVBNepiCT6kH0F2JJK8O32JzrJhmqBFDZFw78VblDgMwLvfHpI-" alt="Outdoor college quad acoustic concert at golden hour" class="w-full h-full object-cover">
+            </div>
+            <div class="sm:col-span-3 p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">evt_3b7e1d04</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 rounded-full">Open</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Indie Acoustic Night at Quad</h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">84 / 100 seats filled</p>
+              </div>
+              <button type="button" onclick="registerAsOrganizer(&#39;Indie Acoustic Night at Quad&#39;)" class="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Register</span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-md overflow-hidden flex flex-col justify-between h-full">
+          <div class="grid grid-cols-1 sm:grid-cols-5 h-full">
+            <div class="sm:col-span-2 bg-light-surface-container-low min-h-[160px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAzjhh8VCTE8vfh4BEFE2VLrKIEDLSiQ62dM8DRG6llDASNRxp69Nr6-xZhydNCo-Za2uP7ECrCcCh8Pwrsbu9-af3qIBhu5FhUjcJsEmLFI7dwbMi4B6tusiiw3GmIKda8e3-ptF-bN_Mo-THW1OBnFQmo8VcR-kZW0JzTyazqs7II293Cop14NzcB8KGc7yG2GCkZ-O7IR_DdOhPiknXlqZodRbPH1BI-qm8S2RO0ZD7LSG5hMQ" alt="Collegiate esports tournament stage with cobalt and teal lighting" class="w-full h-full object-cover">
+            </div>
+            <div class="sm:col-span-3 p-6 flex flex-col justify-between gap-4">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">evt_5e1d4b88</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md bg-light-secondary-container text-light-on-secondary-container px-2.5 py-0.5 rounded-full">Open</span>
+                </div>
+                <h3 data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface">Varsity Esports Qualifier</h3>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">61 / 120 seats filled</p>
+              </div>
+              <button type="button" onclick="registerAsOrganizer(&#39;Varsity Esports Qualifier&#39;)" class="self-start inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Register</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const rosters = {
+      'evt_9a4f2c10': [
+        { id: 'usr_8f3a1c2d', email: 'maya.patel@uni.edu', at: 'Dec 04, 14:22' },
+        { id: 'usr_4b9e7a10', email: 'liam.chen@uni.edu', at: 'Dec 04, 12:08' },
+        { id: 'usr_7d2c4f09', email: 'sofia.garcia@uni.edu', at: 'Dec 03, 18:45' }
+      ],
+      'evt_7c2a8f91': [
+        { id: 'usr_4b9e7a10', email: 'liam.chen@uni.edu', at: 'Dec 02, 09:14' },
+        { id: 'usr_1e9a4d22', email: 'noah.kim@uni.edu', at: 'Dec 01, 16:30' }
+      ]
+    };
+
+    function switchRole(role) {
+      if (role === 'student') window.location.href = '../student-hub/StudentEventsHub.html';
+      if (role === 'admin') window.location.href = '../admin-reports/AdminReportsDashboard.html';
+    }
+
+    function handleOrganizerChange(orgId) {
+      document.getElementById('active-org-id').textContent = orgId;
+      showToast('Switched Organizer DB ID to ' + orgId, 'sync');
+    }
+
+    function selectOwnedEvent(eventId, title, ratio, el) {
+      document.querySelectorAll('.owned-card').forEach(function(c) {
+        c.className = 'owned-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center justify-between gap-3 cursor-pointer hover:border-light-primary';
+      });
+      el.className = 'owned-card bg-light-surface-container-low border border-light-primary rounded-md p-4 flex items-center justify-between gap-3 cursor-pointer';
+      document.getElementById('roster-count').innerHTML = '<span data-design-text-token="mono-sm">' + ratio + '</span>';
+
+      const rows = rosters[eventId] || [];
+      const tbody = document.getElementById('attendee-roster-body');
+      tbody.innerHTML = rows.length ? rows.map(function(r) {
+        return '<tr class="hover:bg-light-surface-container-low transition-colors duration-state-change">' +
+          '<td class="px-5 py-3.5"><span class="font-mono text-mono-sm text-light-primary">' + r.id + '</span></td>' +
+          '<td class="px-5 py-3.5"><span class="font-body text-body-md text-light-on-surface">' + r.email + '</span></td>' +
+          '<td class="px-5 py-3.5"><span class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">' + r.at + '</span></td>' +
+        '</tr>';
+      }).join('') : '<tr><td colspan="3" class="px-5 py-6 text-center text-body-md text-light-on-surface-variant">No attendees registered yet.</td></tr>';
+    }
+
+    function createEvent(e) {
+      e.preventDefault();
+      const title = document.getElementById('new-event-title').value.trim();
+      const cap = document.getElementById('new-event-capacity').value;
+      const newId = 'evt_' + Math.random().toString(16).slice(2, 10);
+      rosters[newId] = [];
+
+      const container = document.getElementById('owned-events-list');
+      const card = document.createElement('div');
+      card.setAttribute('role', 'button');
+      card.setAttribute('tabindex', '0');
+      card.className = 'owned-card bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-4 flex items-center justify-between gap-3 cursor-pointer hover:border-light-primary';
+      card.onclick = function() { selectOwnedEvent(newId, title, '0 / ' + cap, card); };
+      card.innerHTML = '<div class="flex flex-col gap-0.5"><h3 class="font-body text-title-md text-light-on-surface">' + title + '</h3><p class="font-mono text-mono-sm text-light-on-surface-variant">' + newId + ' · 0 / ' + cap + '</p></div><span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">chevron_right</span>';
+      container.prepend(card);
+      document.getElementById('new-event-title').value = '';
+      showToast('Created ' + title + ' (' + newId + ')', 'check_circle');
+    }
+
+    function registerAsOrganizer(title) {
+      showToast('201 Created: Registered as attendee for ' + title, 'check_circle');
+    }
+
+    function showToast(msg, icon) {
+      const toast = document.getElementById('api-toast');
+      document.getElementById('api-toast-msg').textContent = msg;
+      document.getElementById('api-toast-icon').textContent = icon;
+      toast.hidden = false;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function() { toast.hidden = true; }, 3200);
+    }
+  </script>
+
+
+</body></html>
